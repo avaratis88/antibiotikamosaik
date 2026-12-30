@@ -5,7 +5,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mosaik">
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f6f6,#0d1617);--card:light-dark(#fff,#172427);--ink:light-dark(#10262a,#e8f0f0);--mut:light-dark(#4d6367,#a3b7ba);--line:light-dark(#d5dfe0,#2c3d41);--none:light-dark(#e4eaeb,#253437);--head:#124b4a;--act:light-dark(#17605d,#7fd0cc);--red:light-dark(#ab2430,#ff9a9d);--warn:light-dark(#fdf0ef,#33201f);--nav:calc(58px + env(safe-area-inset-bottom))}
+:root{--hatch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M-2 2l4-4M0 10L10 0M8 12l4-4' stroke='%23000' stroke-opacity='.5' stroke-width='1.6'/%3E%3C/svg%3E");color-scheme:light dark;--bg:light-dark(#f3f6f6,#0d1617);--card:light-dark(#fff,#172427);--ink:light-dark(#10262a,#e8f0f0);--mut:light-dark(#4d6367,#a3b7ba);--line:light-dark(#d5dfe0,#2c3d41);--none:light-dark(#e4eaeb,#253437);--head:#124b4a;--act:light-dark(#17605d,#7fd0cc);--red:light-dark(#ab2430,#ff9a9d);--warn:light-dark(#fdf0ef,#33201f);--nav:calc(58px + env(safe-area-inset-bottom))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;padding-bottom:calc(var(--nav) + 16px);overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -16,7 +16,7 @@ header{background:var(--head);color:#fff;padding:calc(env(safe-area-inset-top) +
 header h1{font-size:22px;line-height:1.2;font-weight:800}
 header>div,main{max-width:1180px;margin:0 auto}header>div{max-width:1148px}
 #q{width:100%;min-height:46px;border:0;border-radius:10px;padding:0 14px;margin-top:10px;background:light-dark(#fff,#0d1617);color:var(--ink)}
-main{padding:14px 16px 24px}
+main{padding:14px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
 nav{position:fixed;inset:auto 0 0;height:var(--nav);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line);display:flex;z-index:8}
 nav button{flex:1;border:0;background:none;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
@@ -31,11 +31,9 @@ nav button[aria-selected=true]{color:var(--act);font-weight:700}
 .row b{display:block;font-size:17px;line-height:1.3}.row .s{display:block;font-size:14px;color:var(--mut);line-height:1.4}.row .s em{font-style:normal;color:var(--ink);font-weight:600}
 .h{display:inline-block;width:15px;height:15px;border-radius:8px;background:var(--red);color:var(--card);font:800 11px/15px system-ui;text-align:center;margin-left:4px;vertical-align:1px}
 .new{font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px}
-.strip{display:flex;gap:1px;height:11px;margin-top:7px}.strip i{flex:1;background:var(--none);border-radius:1px}
-.strip .g{background:var(--c)}.strip .w{background:var(--d)}.strip .l{background:linear-gradient(0deg,var(--c) 45%,var(--none) 45%)}
 .ln{display:flex;gap:12px;align-items:flex-start}.ln>span:last-child{flex:1}
 .t{flex:none;width:24px;height:24px;border-radius:5px;background:var(--none);color:#10262a;text-align:center;line-height:24px;font-size:15px;font-weight:800;margin-top:1px}
-.t.g{background:var(--c)}.t.w{background:var(--d);color:#fff}.t.l{background:repeating-linear-gradient(45deg,#0008 0 1.5px,#0000 1.5px 6px),var(--c)}.t.x{color:var(--mut)}
+.t.g{background:var(--c)}.t.w{background:var(--d);color:#fff}.t.l{background:var(--hatch) 0 0/10px 10px var(--c)}.t.x{color:var(--mut)}
 .hint{display:block;font-size:14.5px;line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding-left:9px;margin-top:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:2px 16px}.chips::-webkit-scrollbar{display:none}.chips.wrap{flex-wrap:wrap;margin:0 0 10px;padding:0}
 .chip,.go{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
@@ -46,8 +44,10 @@ select,input[type=time],textarea{width:100%;min-height:48px;border:1px solid var
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .card h3{font-size:17px;margin-bottom:4px}.card p+p{margin-top:8px}
 .info{border-left:4px solid var(--act);background:var(--card);border-radius:6px;padding:10px 12px;margin-bottom:12px}
-.meter{display:flex;height:30px;border-radius:8px;overflow:hidden;font-weight:700;color:#10262a;text-align:center;line-height:30px;margin:10px 0}
-.meter .a{background:#74a7a3}.meter .b{background:repeating-linear-gradient(45deg,#0004 0 1.5px,#0000 1.5px 6px),#cfe0de}.meter .c{background:#f5a3a3}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.tiles button{border:2px solid #0000;border-radius:12px;min-height:84px;padding:8px 4px;color:#10262a;font-size:14px;line-height:1.25;font-weight:600}
+.tiles b{display:block;font-size:28px;line-height:1.15;font-weight:800}.tiles .a{background:#8fbdb9}.tiles .b{background:#e9d9a4}.tiles .c{background:#f2abab}.tiles button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--card)}
+.step{font-size:17px;font-weight:700;margin:20px 0 8px}.step:first-child{margin-top:0}.sum{font-size:20px;line-height:1.3;font-weight:700;margin-top:22px}
+.kurz p+p{margin-top:6px}.kurz details{margin:4px 0 -8px}.kurz summary{font-size:14px}
 .big{font-size:26px;line-height:1.2;font-weight:800;margin:12px 0}
 dl{margin:0}dt{font-size:14px;color:var(--mut);margin-top:10px}dt:first-child{margin-top:0}dd{margin:0}
 details{margin-top:14px}summary{min-height:44px;line-height:44px;font-weight:600;cursor:pointer;color:var(--act)}
@@ -56,39 +56,49 @@ aside .top{position:sticky;top:0;background:var(--head);color:#fff;margin:0 -16p
 aside .top button{border:0;background:none;color:#fff;min-height:44px;padding:0 10px;font-weight:600}
 aside h2{font-size:24px;line-height:1.2;padding:0 10px;font-weight:800}aside .top p{padding:3px 10px 0;opacity:.9;font-size:15px}
 aside .top .cl{float:right}
-#s-tabelle .scroll{overflow:auto;height:calc(100dvh - var(--nav) - 172px - env(safe-area-inset-top));min-height:300px;border:1px solid var(--line);border-radius:10px;background:var(--card);overscroll-behavior:contain}
-#grid{--w:26px;--n:118px;--hh:172px;border-collapse:separate;border-spacing:1px;font-size:13px}#grid.xl{--w:40px;--hh:196px;font-size:15px}
-#grid td{width:var(--w);min-width:var(--w);height:var(--w);padding:0;text-align:center;line-height:1;cursor:pointer;background:var(--none);color:#10262a;position:relative;font-weight:800;border-radius:2px}
-#grid .g{background:var(--c)}#grid .w{background:var(--d);color:#fff}#grid .l{background:repeating-linear-gradient(45deg,#0008 0 1.5px,#0000 1.5px 6px),var(--c)}#grid .q{color:var(--mut);font-weight:400}
-#grid .n::after{content:"";position:absolute;right:0;top:0;border:4px solid;border-color:#d3202c #d3202c #0000 #0000}
-#grid thead th{position:sticky;top:0;z-index:2;background:var(--c);height:var(--hh);padding:0;vertical-align:bottom;font-weight:400}
-#grid thead button{writing-mode:vertical-rl;transform:rotate(180deg);width:var(--w);height:var(--hh);border:0;border-bottom:5px solid var(--d);background:none;color:#0f2224;text-align:left;padding:5px 0;line-height:var(--w);white-space:nowrap;overflow:hidden}
-#grid thead button.sel{background:#10262a;color:#fff}
-#grid .name{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;font-weight:400;padding:0}#grid thead .name{z-index:4;background:var(--card)}
-#grid .name button{display:block;width:var(--n);min-height:var(--w);border:0;border-left:5px solid var(--r);background:var(--card);text-align:left;padding:1px 5px;line-height:1.15}
-#grid td.on{outline:3px solid var(--ink);z-index:1}
+/* Mosaik: eigener Bildlauf, nur zwei stehende Ebenen (Kopfzeile, Namensspalte), Felder flach ohne Verläufe */
+body.mz{height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-bottom:var(--nav)}
+body.mz header>div{display:flex;align-items:center;gap:12px}body.mz #mq{flex:1;margin:0}
+body.mz main{flex:1;min-height:0;width:100%;max-width:none;padding:0;display:flex;flex-direction:column}
+#s-tabelle{flex:1;min-height:0;display:flex;flex-direction:column}#s-tabelle .chips{margin:0;padding:8px 12px;flex:none}
+#mq{width:100%;min-height:44px;border:0;border-radius:10px;padding:0 12px;background:light-dark(#fff,#0d1617);color:var(--ink)}
+#scr{flex:1;min-height:0;overflow:auto;overscroll-behavior:none;background:var(--card);border-top:1px solid var(--line);padding-left:env(safe-area-inset-left)}
+#grid{--w:38px;--h:42px;--n:150px;--hh:138px;--f:15px;width:max-content;contain:layout style}#grid.mini{--w:23px;--h:25px;--n:126px;--hh:164px;--f:11.5px}
+#grid .hd{display:flex;position:sticky;top:0;z-index:3;height:var(--hh);background:var(--card)}#grid .co{position:sticky;left:0;z-index:1;width:var(--n);background:var(--card);flex:none;border-right:1px solid var(--line)}
+#grid .hd button{flex:none;width:var(--w);height:var(--hh);border:0;border-right:1px solid var(--card);border-bottom:5px solid var(--d);background:var(--c);color:#0f2224;padding:0;display:flex;align-items:center}
+#grid .hd span{writing-mode:vertical-rl;transform:rotate(180deg);width:100%;height:100%;padding:6px 0;display:flex;flex-direction:column;justify-content:center;text-align:left;font-size:13.5px;line-height:1.1}#grid.mini .hd span{font-size:11.5px;white-space:nowrap}
+#grid .bd{display:flex}#grid .nm{position:sticky;left:0;z-index:2;width:var(--n);flex:none;background:var(--card);border-right:1px solid var(--line)}
+#grid .nm button{display:flex;align-items:center;width:100%;height:var(--h);border:0;border-left:5px solid var(--r);border-bottom:1px solid var(--line);background:none;text-align:left;padding:0 6px;font-size:14px;line-height:1.1;font-weight:600;overflow:hidden}#grid.mini .nm button{font-size:11.5px;font-weight:500;padding:0 4px}#grid.mini .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .r{display:flex;height:var(--h)}#grid .r i{flex:none;width:var(--w);height:var(--h);border:solid var(--card);border-width:0 1px 1px 0;background:var(--none);color:#10262a;font:800 var(--f)/calc(var(--h) - 1px) system-ui;text-align:center;cursor:pointer}
+#grid .r .g{background-color:var(--c)}#grid .r .w{background-color:var(--d);color:#fff}#grid .r .l{background:var(--hatch) 0 0/10px 10px var(--c)}#grid .r .q{color:var(--mut)}
+#grid .r .n{border-top:3px solid #d3202c;line-height:calc(var(--h) - 7px)}#grid.mini .r .n{border-top-width:2px;line-height:calc(var(--h) - 5px)}
+#grid .r .on{outline:3px solid var(--ink);outline-offset:-3px}
+#leer{padding:16px}
+#leg{flex:none;border-top:1px solid var(--line);background:var(--bg);margin:0;padding:0 12px}#leg summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;line-height:1.2;font-size:13px;font-weight:500;color:var(--ink);list-style:none}#leg summary::-webkit-details-marker{display:none}#leg summary span{display:flex;align-items:center;gap:5px}#leg summary .t{width:18px;height:18px;line-height:18px;font-size:12px;margin:0;--c:#74a7a3;--d:#17605d}#leg summary u{color:var(--act);text-underline-offset:3px}
 .key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:0;padding:0 0 12px;list-style:none}.key li{display:flex;gap:7px;align-items:center}.key .t{width:20px;height:20px;line-height:20px;font-size:12px;margin:0;--c:#74a7a3;--d:#17605d}
 .ans{display:grid;gap:8px;margin:12px 0}.ans button{min-height:54px}.ans .right{background:#74a7a3;color:#10262a}.ans .wrong{background:#f5a3a3;color:#10262a}
 .two{display:grid;gap:0 24px}
 @media(min-width:960px){body{padding-bottom:24px;font-size:16px}nav{position:sticky;top:0;inset:auto;height:52px;padding:0;justify-content:center;background:var(--card);border:0;border-bottom:1px solid var(--line);z-index:6}nav button{flex:0 0 auto;flex-direction:row;padding:0 18px;font-size:16px}nav svg{width:20px;height:20px}
-header{position:static}#q{max-width:520px;display:block}aside{inset:0 0 0 auto;width:460px;border-left:1px solid var(--line);z-index:9}body.open main,body.open header,body.open nav{padding-right:476px}
-.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}#grid{--n:190px;--hh:196px;font-size:14px}#grid.xl{--hh:210px}#s-tabelle .scroll{height:calc(100dvh - 270px)}.ans{grid-template-columns:repeat(3,1fr)}select,input[type=time]{max-width:420px}.wide{width:auto}}
+header{position:static}#q{max-width:520px;display:block}aside{inset:0 0 0 auto;width:460px;border-left:1px solid var(--line);z-index:9}body.open main,body.open header,body.open nav{padding-right:476px}body.mz.open main{padding-right:460px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}body.mz{padding-bottom:0}body.mz header>div{width:100%}body.mz #mq{max-width:420px}#grid{--n:200px;--hh:150px}#grid.mini{--n:170px}.tiles{max-width:620px}.ans{grid-template-columns:repeat(3,1fr)}select,input[type=time]{max-width:420px}.wide{width:auto}}
 @media(max-width:959px){body.open{overflow:hidden}}
 @media(prefers-reduced-motion:no-preference){aside:not([hidden]){animation:in .16s ease-out}@keyframes in{from{transform:translateX(24px);opacity:.4}}}
 </style></head><body>
-<header><div><h1 id="ti">Antibiotikamosaik</h1><input type="search" id="q" placeholder="Erreger, Substanz oder Handelsname" aria-label="Erreger, Substanz oder Handelsname suchen" autocomplete="off" autocorrect="off" spellcheck="false" hidden></div></header>
+<header><div><h1 id="ti">Antibiotikamosaik</h1><input type="search" id="q" placeholder="Erreger, Substanz oder Handelsname" aria-label="Erreger, Substanz oder Handelsname suchen" autocomplete="off" autocorrect="off" spellcheck="false" hidden><input type="search" id="mq" placeholder="Keim oder Mittel suchen" aria-label="Im Mosaik nach Keim oder Antibiotikum suchen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" hidden></div></header>
 <nav role="tablist" id="nav" hidden></nav>
 <main>
-<div id="alt" class="info" hidden>Für klinische Situationen und Belege bitte die neue <b>mosaik-inhalte.txt</b> laden. <button class="chip" id="altb">.txt einfügen</button></div>
+<div id="alt" class="info" hidden>Für alle Inhalte, z. B. die Kurzinfos zu den Erregern, bitte die neue <b>mosaik-inhalte.txt</b> laden. <button class="chip" id="altb">.txt einfügen</button></div>
 <section id="s-suche"><div class="seg" id="seg"></div><div id="res"></div></section>
 <section id="s-klinik" hidden><div class="seg" id="kseg"></div><div id="kal"></div>
 <div id="pro"><div class="card"><h3>Repetitionsdosis berechnen</h3><p class="small" id="pt0"></p><p style="margin-top:10px"><select id="pap" aria-label="Substanz"></select><input type="time" id="t0" aria-label="Uhrzeit der ersten Gabe"><button class="go wide" id="now">Jetzt gegeben</button></p><p class="big" id="due" aria-live="polite"></p><p class="small" id="pt1"></p></div>
 <div class="gh">Dosis und Intervall</div><div class="list" id="papt"></div><div class="card" style="margin-top:14px"><h3 id="pt2"></h3><p id="pt3"></p></div></div></section>
-<section id="s-kombi" hidden><select id="add" aria-label="Substanz hinzufügen"></select><div id="picked" class="chips wrap"></div><select id="fil" aria-label="Erreger eingrenzen"></select><div id="cov"></div>
-<p class="small" style="margin-top:14px">Addiert werden nur die Einzelspektren. Synergie, Antagonismus, Gewebegängigkeit und Dosis sind nicht berücksichtigt.</p></section>
+<section id="s-kombi" hidden><p>Welche Erreger bleiben offen, wenn du mehrere Antibiotika kombinierst?</p>
+<h2 class="step" style="margin-top:18px">1. Welche Antibiotika gibst du?</h2><div id="picked" class="chips wrap"></div><select id="add" aria-label="Antibiotikum hinzufügen"></select><div id="bsp"></div>
+<div id="wog"><h2 class="step">2. Welche Erreger erwartest du?</h2><select id="fil" aria-label="Erwartete Erreger"></select></div><div id="cov" aria-live="polite"></div>
+<p class="small" style="margin-top:14px">Verglichen werden nur die Spektren. Synergie, Antagonismus, Gewebegängigkeit und Dosis sind nicht berücksichtigt.</p></section>
 <section id="s-tabelle" hidden><div class="chips" id="cls" aria-label="Substanzklassen filtern"></div>
-<details style="margin:0"><summary>Legende</summary><ul class="key"><li><span class="t w">★</span>Mittel der Wahl</li><li><span class="t g"></span>gut wirksam</li><li><span class="t l"></span>fraglich oder variabel</li><li><span class="t"></span>nicht wirksam oder nicht empfohlen</li><li><span class="t g">S</span>nur synergistisch</li><li><span class="t x">?</span>nicht gesichert</li><li><i class="h">!</i>Wahl mit Hinweis</li><li><span class="t" style="background:linear-gradient(225deg,#d3202c 7px,#74a7a3 7px)"></span>Hinweis</li></ul></details>
-<div class="scroll"><table id="grid"></table></div></section>
+<div id="scr"><div id="grid"></div><p id="leer" hidden>Kein Treffer im Mosaik. Anderen Namen oder ein Kürzel versuchen.</p></div>
+<details id="leg"><summary><span><i class="t w">★</i>Wahl</span><span><i class="t g"></i>gut</span><span><i class="t l"></i>fraglich</span><span><i class="t"></i>nicht</span><u>mehr</u></summary><ul class="key"><li><span class="t g">S</span>nur synergistisch</li><li><span class="t x">?</span>nicht gesichert</li><li><span class="t g" style="border-top:4px solid #d3202c"></span>Hinweis, antippen zum Lesen</li></ul></details></section>
 <section id="s-mehr" hidden><div class="card"><h3>Quiz</h3><p class="small" id="score"></p><p class="big" id="ques"></p><div class="ans" id="ans"></div><div id="fb" aria-live="polite"></div></div>
 <div class="card"><h3>Anzeige</h3><p><button class="chip" id="ext" aria-pressed="true">Ergänzungen anzeigen</button></p><p class="small" id="bil"></p></div><div class="card" id="src"></div></section>
 <section id="imp" hidden><div class="card"><h3>.txt einfügen</h3><p>Die Datei <b>mosaik-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert.</p>
@@ -105,10 +115,10 @@ const C={pen:['Penicilline','#17605d','#9fcac5'],cef:['Cephalosporine','#0f5a72'
 const G={p:['Grampositiv','#2b9e9b'],n:['Gramnegativ','#d44049'],a:['Anaerobier','#7a5cc4'],t:['Atypische','#7d8b95'],m:['Resistenztyp','#c77a12']};
 const FL={g:'Mittel der Wahl in Schwangerschaft und Stillzeit',n:'nephrotoxisch bzw. Dosisanpassung nach GFR',k:'nur als Kombinationspartner',r:'Reserve für multiresistente Erreger'};
 const L={'#':'Gut wirksam','*':'Mittel der Wahl','(':'Mittel der Wahl (im Original eingeklammert)','/':'Fraglich oder variabel resistent','.':'Nicht wirksam oder nicht empfohlen','?':'Nicht gesichert'};
-const TB=[['suche','Suche','M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20'],['klinik','Klinik','M9 4h6v5h5v6h-5v5H9v-5H4V9h5z'],['kombi','Kombi','M9 5a6 6 0 1 0 0 12A6 6 0 0 0 9 5zM15 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z'],['tabelle','Tabelle','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['mehr','Mehr','M5 7h14M5 12h14M5 17h14']];
+const TB=[['suche','Suche','M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20'],['klinik','Klinik','M9 4h6v5h5v6h-5v5H9v-5H4V9h5z'],['kombi','Kombi','M9 5a6 6 0 1 0 0 12A6 6 0 0 0 9 5zM15 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z'],['tabelle','Mosaik','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['mehr','Mehr','M5 7h14M5 12h14M5 17h14']];
 let D,A=[],R=[],N={},F={},P=[],K=[],B={},SY={};
 const good=v=>'#*('.includes(v),wahl=v=>'*('.includes(v),ai=k=>A.findIndex(a=>a[0]===k),ri=k=>R.findIndex(r=>r[1]===k),val=(r,i)=>r[3][i];
-let st={ext:true,cls:[],combo:null,pap:'',ok:0,all:0,seg:'e',ks:'k',fil:'',xl:false},tb='suche',depth=0;
+let st={ext:true,cls:[],combo:null,pap:'',ok:0,all:0,seg:'e',ks:'k',fil:'',mini:false},tb='suche',depth=0;
 try{Object.assign(st,JSON.parse(localStorage['mosaik-stand']||'{}'))}catch(e){}
 const save=()=>{try{localStorage['mosaik-stand']=JSON.stringify(st)}catch(e){}};
 const low=s=>s.toLowerCase(),neu=(r,a)=>r[0]==='m'||!!a[9],mk=(r,i)=>D.marken[r[1]+'|'+A[i][0]]||'',syn=(r,i)=>mk(r,i)==='S';
@@ -119,8 +129,8 @@ const seg=(id,o,c)=>$(id).innerHTML=o.map(x=>`<button data-v="${x[0]}" aria-pres
 const list=(h,c)=>h?`<div class="list">${h}</div>`:`<p class="small">${c||'keine'}</p>`;
 const src=q=>q[1]?`<a href="${q[1]}" target="_blank" rel="noopener">${q[0]}</a>`:q[0];
 // Suche
-const rowE=r=>`<button class="row" data-go="e-${r[1]}"><b>${r[2]}${tag(r[0]==='m')}</b><span class="s">Wahl: <em>${cols().filter(i=>wahl(val(r,i))).map(i=>A[i][1]+(N[r[1]+'|'+A[i][0]]?'<i class="h" title="mit Hinweis">!</i>':'')).join(', ')||'nicht markiert'}</em></span><span class="strip" aria-hidden="true">${cols().map(i=>`<i class="${kl(val(r,i))}" style="${ac(i)}"></i>`).join('')}</span></button>`;
-const rowS=i=>`<button class="row" data-go="s-${A[i][0]}"><b>${A[i][1]}${tag(A[i][9])}</b><span class="s">${A[i][5]}</span><span class="strip" aria-hidden="true">${rows().map(r=>`<i class="${kl(val(r,i))}" style="${col(G[r[0]][1]+'88',G[r[0]][1])}"></i>`).join('')}</span></button>`;
+const rowE=r=>`<button class="row" data-go="e-${r[1]}"><b>${r[2]}${tag(r[0]==='m')}</b><span class="s">Wahl: <em>${cols().filter(i=>wahl(val(r,i))).map(i=>A[i][1]+(N[r[1]+'|'+A[i][0]]?'<i class="h" title="mit Hinweis">!</i>':'')).join(', ')||'nicht markiert'}</em></span></button>`;
+const rowS=i=>`<button class="row" data-go="s-${A[i][0]}"><b>${A[i][1]}${tag(A[i][9])}</b><span class="s">${A[i][5]}</span></button>`;
 const grp=(o,c,f)=>Object.keys(o).map(k=>{const h=f(k);return h?`<div><div class="gh" style="--c:${o[k][c]}"><i></i>${o[k][0]}</div><div class="list">${h}</div></div>`:''}).join('');
 function find(){const w=low($('q').value.trim()).split(/\s+/).filter(Boolean),hit=s=>w.every(x=>low(s).includes(x));$('seg').hidden=!!w.length;seg('seg',[['e','Erreger'],['s','Substanzen']],st.seg);
  const e=k=>rows().filter(r=>r[0]===k&&hit(r[1]+' '+r[2]+' '+(r[4]||'')+' '+(SY[r[1]]||''))).map(rowE).join(''),s=k=>cols().filter(i=>A[i][2]===k&&hit(A[i][0]+' '+A[i][1]+' '+C[k][0]+' '+(SY[A[i][0]]||''))).map(rowS).join('');
@@ -131,18 +141,18 @@ function find(){const w=low($('q').value.trim()).split(/\s+/).filter(Boolean),hi
 const rowK=x=>`<button class="row" data-go="k-${x.id}"><b>${x.n}</b><span class="s">${x.wann}</span></button>`;
 function klinik(){const k=K.length?st.ks:'p';$('kseg').hidden=!K.length;seg('kseg',[['k','Therapie'],['p','Prophylaxe']],k);$('kal').hidden=k!=='k';$('pro').hidden=k==='k';
  const g=[...new Set(K.map(x=>x.g))];$('kal').innerHTML='<div class="two">'+g.map(n=>`<div><div class="gh">${n}</div><div class="list">${K.filter(x=>x.g===n).map(rowK).join('')}</div></div>`).join('')+`</div><p class="small" style="margin-top:14px">${D.klinikText||''}</p>`}
-// Abdeckung: [gut, eingeschränkt, Lücke]
-function cover(keys,rs){const b=[[],[],[]],ix=keys.map(ai);rs.forEach(r=>{const v=ix.map(i=>syn(r,i)?'.':val(r,i));b[v.some(good)?0:v.includes('/')?1:2].push(r)});return b}
-const meter=b=>{const n=b.flat().length;return `<div class="meter" role="img" aria-label="${b[0].length} gut, ${b[1].length} eingeschränkt, ${b[2].length} Lücke">${b.map((x,j)=>x.length?`<span class="${'abc'[j]}" style="width:${x.length/n*100}%">${x.length}</span>`:'').join('')}</div>`};
+// Abdeckung: [wirkt gut, unsicher, wirkt nicht]
+function cover(keys,rs){const b=[[],[],[]],ix=keys.map(ai);rs.forEach(r=>{const v=ix.map(i=>syn(r,i)?'.':val(r,i));b[v.some(good)?0:v.some(x=>x==='/'||x==='?')?1:2].push(r)});return b}
 const nm=x=>x.map(r=>r[2]).join(', ');
-function showK(x){const rs=x.err.map(e=>R[ri(e)]);return top(x.n,x.wann)+x.reg.map((g,j)=>{const b=cover(g.s,rs);return `<div class="card">${g.w?`<p class="small">${g.w}</p>`:''}<h3>${g.s.map(k=>A[ai(k)][1]).join(' + ')}</h3><p>${g.d}</p>${meter(b)}${b[2].length?`<p class="small"><b>Lücke:</b> ${nm(b[2])}</p>`:''}${b[1].length?`<p class="small"><b>Eingeschränkt:</b> ${nm(b[1])}</p>`:''}${b[1].length+b[2].length?'':'<p class="small">Alle geprüften Erreger gut abgedeckt.</p>'}<p><button class="chip" data-reg="${j}" data-k="${x.id}">In Kombi öffnen</button></p></div>`}).join('')+(x.k?`<div class="info">${x.k}</div>`:'')+`<p class="small"><b>Geprüft gegen${x.eigen?' (eigene Auswahl)':''}:</b> ${nm(rs)}.</p><p class="small"><b>Quelle:</b> ${x.q.map(src).join('; ')}</p>`}
+function showK(x){const rs=x.err.map(e=>R[ri(e)]);return top(x.n,x.wann)+x.reg.map((g,j)=>{const b=cover(g.s,rs);return `<div class="card">${g.w?`<p class="small">${g.w}</p>`:''}<h3>${g.s.map(k=>A[ai(k)][1]).join(' + ')}</h3><p>${g.d}</p><p style="margin-top:8px">Wirkt gut gegen <b>${b[0].length} von ${rs.length}</b> typischen Erregern.</p>${b[2].length?`<p class="small"><b>Wirkt nicht:</b> ${nm(b[2])}</p>`:''}${b[1].length?`<p class="small"><b>Unsicher:</b> ${nm(b[1])}</p>`:''}<p><button class="chip" data-reg="${j}" data-k="${x.id}">In Kombi öffnen</button></p></div>`}).join('')+(x.k?`<div class="info">${x.k}</div>`:'')+`<p class="small"><b>Geprüft gegen${x.eigen?' (eigene Auswahl)':''}:</b> ${nm(rs)}.</p><p class="small"><b>Quelle:</b> ${x.q.map(src).join('; ')}</p>`}
 // Detailansichten
 const top=(t,s)=>`<div class="top"><button data-back>‹ Zurück</button><button class="cl" data-close>Schließen</button><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div>`;
 const beleg=(r,i)=>{if(!neu(r,A[i]))return 'Originaltabelle';const b=D.belege;if(!b)return 'Ergänzung, eigene Zuordnung';const c=b[r[1]+'|'+A[i][0]];return c?[...c].map(x=>src(D.belegTexte[x])).join('; '):val(r,i)==='?'?'Keine verlässliche Angabe gefunden':'Kein Beleg gefunden, eigene Einschätzung'};
 const ln=(r,i,by)=>{const h=N[r[1]+'|'+A[i][0]],o=neu(r,A[i])&&D.belege&&!D.belege[r[1]+'|'+A[i][0]]&&val(r,i)!=='?';return `<button class="row" data-go="f-${r[1]}-${A[i][0]}"><span class="ln">${tile(r,i)}<span><b>${by==='s'?r[2]:A[i][1]}${tag(by==='s'?r[0]==='m':A[i][9])}</b>${o?'<span class="s">unbelegt</span>':''}${syn(r,i)?'<span class="s">nur mit zellwandaktivem Partner</span>':''}${h?`<span class="hint">${h}</span>`:''}</span></span></button>`};
 const parts=[['Mittel der Wahl',wahl],['Gut wirksam',v=>v==='#'],['Fraglich oder variabel',v=>v==='/'],['Nicht gesichert',v=>v==='?'],['Nicht wirksam oder nicht empfohlen',v=>v==='.']];
 const teil=(it,g)=>parts.map(([t,f],j)=>{const x=it.filter(y=>f(y[0]));if(!x.length)return '';const h=list(x.map(y=>y[1]).join(''));return j>2?`<details><summary>${t} (${x.length})</summary>${h}</details>`:`<div class="gh">${t} (${x.length})</div>${h}`}).join('');
-const showE=r=>top(r[2],r[4])+(F[r[1]]?`<div class="info">${F[r[1]].replace(/^[a-z]: /,'')}</div>`:'')+teil(cols().map(i=>[val(r,i),ln(r,i,'e')]));
+const kurz=r=>{const x=(D.info||{})[r[1]];return x?`<div class="card kurz"><p><b>Herkunft:</b> ${x.h}</p><p><b>Besonders:</b> ${x.b}</p><details><summary>Quellen</summary><p class="small" style="padding-bottom:10px">${x.q.map(src).join('<br>')}</p></details></div>`:''};
+const showE=r=>top(r[2],r[4])+kurz(r)+(F[r[1]]?`<div class="info">${F[r[1]].replace(/^[a-z]: /,'')}</div>`:'')+teil(cols().map(i=>[val(r,i),ln(r,i,'e')]));
 const prax=i=>{const a=A[i],q=(D.praxis||{})[a[0]],o=(D.praxisOffen||{})[a[0]];return `<div class="card"><h3>Für Anästhesie und Intensiv</h3><p>${a[8]}</p><p class="small">${q?'Beleg: '+q.map(src).join('; '):'Ohne Einzelbeleg'}${o?`. Ohne Beleg: ${o}`:''}</p></div>`};
 const dose=i=>{const a=A[i],f=[...a[7]].map(x=>FL[x]);return `<div class="card"><dl><dt>EUCAST-Standarddosis</dt><dd><b>${a[5]}</b></dd>${a[6]==='keine'?'':`<dt>EUCAST-Hochdosis</dt><dd><b>${a[6]}</b></dd>`}<dt>PK/PD</dt><dd>${a[3]}, ${a[4]}</dd>${f.length?`<dt>Merkmale im Original</dt><dd>${f.join('; ')}</dd>`:''}</dl><p class="small" style="margin-top:10px">Grundlage der Grenzwerte bei normaler Nierenfunktion, keine Therapieempfehlung.</p></div>`};
 const comb=i=>`<p style="margin-bottom:12px"><button class="go wide" data-c="${A[i][0]}">${st.combo.includes(A[i][0])?'Aus Kombi entfernen':'Zur Kombi hinzufügen'}</button></p>`;
@@ -150,23 +160,33 @@ const showS=i=>top(A[i][1],C[A[i][2]][0]+((SY[A[i][0]]||'')?', auch: '+SY[A[i][0
 const showF=(r,i)=>{const v=val(r,i),k=r[1]+'|'+A[i][0],f=F[r[1]];return top(A[i][1],'gegen '+r[2])+`<div class="card"><div class="ln">${tile(r,i)}<span><h3>${L[v]}</h3>${syn(r,i)?'<p>Nur synergistisch in Kombination mit zellwandaktiven Antibiotika.</p>':''}${N[k]?`<p>${N[k]}</p>`:''}${f&&(!/^[b-z]:/.test(f)||mk(r,i)===f[0])?`<p>${f.replace(/^[a-z]: /,'')}</p>`:''}<p class="small">Grundlage: ${beleg(r,i)}</p></span></div></div>`+dose(i)+prax(i)+comb(i)+`<div class="list"><button class="row" data-go="e-${r[1]}"><b>Alles zu ${r[2]}</b></button><button class="row" data-go="s-${A[i][0]}"><b>Alles zu ${A[i][1]}</b></button></div>`};
 function route(){if(!D||!$('imp').hidden)return;const h=decodeURIComponent(location.hash.slice(1)),[t,a,b]=h.split('-');let x='';
  if(t==='e'&&ri(a)>=0)x=showE(R[ri(a)]);else if(t==='s'&&ai(a)>=0)x=showS(ai(a));else if(t==='f'&&ri(a)>=0&&ai(b)>=0)x=showF(R[ri(a)],ai(b));else if(t==='k'&&K.some(k=>k.id===a))x=showK(K.find(k=>k.id===a));
- else{const m={mosaik:'suche',kombination:'kombi',prophylaxe:'klinik',quiz:'mehr',quellen:'mehr'}[h]||h;if(h==='prophylaxe')st.ks='p';tb=TB.some(z=>z[0]===m)?m:'suche'}
- $('pane').hidden=!x;$('pane').innerHTML=x;$('pane').scrollTop=0;document.body.classList.toggle('open',!!x);if(!x)document.querySelectorAll('td.on').forEach(e=>e.classList.remove('on'));tabs()}
-function tabs(){TB.forEach(t=>$('s-'+t[0]).hidden=t[0]!==tb);$('q').hidden=tb!=='suche';$('ti').textContent=tb==='suche'?'Antibiotikamosaik':{klinik:'Klinische Situation',kombi:'Kombination prüfen',tabelle:'Ganze Tabelle',mehr:'Quiz und Quellen'}[tb];$('foot').hidden=tb!=='mehr';
+ else{const m={mosaik:'tabelle',kombination:'kombi',prophylaxe:'klinik',quiz:'mehr',quellen:'mehr'}[h]||h;if(h==='prophylaxe')st.ks='p';tb=TB.some(z=>z[0]===m)?m:'suche'}
+ $('pane').hidden=!x;$('pane').innerHTML=x;$('pane').scrollTop=0;document.body.classList.toggle('open',!!x);if(!x)document.querySelectorAll('#grid .on').forEach(e=>e.classList.remove('on'));tabs()}
+function tabs(){const mz=tb==='tabelle';document.body.classList.toggle('mz',mz);$('mq').hidden=!mz;if(mz&&dirty)grid();TB.forEach(t=>$('s-'+t[0]).hidden=t[0]!==tb);$('q').hidden=tb!=='suche';$('ti').textContent=tb==='suche'?'Antibiotikamosaik':{klinik:'Klinische Situation',kombi:'Was deckt die Kombi ab?',tabelle:'Mosaik',mehr:'Quiz und Quellen'}[tb];$('foot').hidden=tb!=='mehr';
  $('nav').innerHTML=TB.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tb}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t[2]}"/></svg>${t[1]}</button>`).join('');if(tb==='klinik')klinik()}
 const go=h=>{depth++;location.hash=h},close=()=>{depth=0;location.hash=tb},back=()=>{if(depth>0){depth--;history.back()}else close()};
-// Tabelle
-function grid(){const cs=cols().filter(i=>!st.cls.length||st.cls.includes(A[i][2]));$('grid').className=st.xl?'xl':'';let g='';
- $('cls').innerHTML=`<button class="chip" data-xl aria-pressed="${st.xl}">Größer</button>`+ord.filter(k=>cols().some(i=>A[i][2]===k)).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${st.cls.includes(k)}">${C[k][0]}</button>`).join('');
- $('grid').innerHTML='<thead><tr><th class="name"></th>'+cs.map(i=>`<th style="${ac(i)}"><button data-go="s-${A[i][0]}" class="${st.combo.includes(A[i][0])?'sel':''}">${A[i][1]}</button></th>`).join('')+'</tr></thead><tbody>'+rows().map(r=>`<tr><th class="name" style="--r:${G[r[0]][1]}"><button data-go="e-${r[1]}">${r[2]}</button></th>`+cs.map(i=>{const v=val(r,i);return `<td data-go="f-${r[1]}-${A[i][0]}" class="${{w:'w',g:'g',l:'l',x:'q'}[kl(v)]||''}${N[r[1]+'|'+A[i][0]]?' n':''}" style="${ac(i)}" aria-label="${A[i][1]} gegen ${r[2]}: ${L[v]}">${syn(r,i)?'S':sg(v)}</td>`}).join('')+'</tr>').join('')+'</tbody>';const f=$('grid').querySelector('td');if(f)f.tabIndex=0}
+// Mosaik. Wird nur neu gezeichnet, wenn es sichtbar ist
+let dirty=true;
+function grid(){dirty=true;if(tb!=='tabelle'||!$('imp').hidden)return;dirty=false;
+ const w=low($('mq').value.trim()).split(/\s+/).filter(Boolean),hit=s=>w.every(x=>low(s).includes(x));let rs=rows(),cs=cols().filter(i=>!st.cls.length||st.cls.includes(A[i][2])),leer=false;
+ if(w.length){const e=rs.filter(r=>hit(r[1]+' '+r[2]+' '+(r[4]||'')+' '+(SY[r[1]]||''))),s=cols().filter(i=>hit(A[i][0]+' '+A[i][1]+' '+(SY[A[i][0]]||'')));if(e.length)rs=e;else if(s.length)cs=s;else leer=true}
+ $('cls').innerHTML=`<button class="chip" data-mini aria-pressed="${st.mini}">Übersicht</button>`+ord.filter(k=>cols().some(i=>A[i][2]===k)).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${st.cls.includes(k)}">${C[k][0]}</button>`).join('');
+ $('leer').hidden=!leer;$('grid').hidden=leer;if(leer)return;$('grid').className=st.mini?'mini':'';
+ const z=cs.map(ac);
+ $('grid').innerHTML='<div class="hd"><div class="co"></div>'+cs.map((i,j)=>`<button data-go="s-${A[i][0]}" style="${z[j]}"><span>${st.mini?A[i][1]:A[i][1].replace('/','/<wbr>')}</span></button>`).join('')+'</div><div class="bd"><div class="nm">'+rs.map(r=>`<button data-go="e-${r[1]}" style="--r:${G[r[0]][1]}"><span>${r[2]}</span></button>`).join('')+'</div><div>'+rs.map(r=>'<div class="r">'+cs.map((i,j)=>{const v=val(r,i);return `<i role="button" data-go="f-${r[1]}-${A[i][0]}" class="${{w:'w',g:'g',l:'l',x:'q'}[kl(v)]||''}${N[r[1]+'|'+A[i][0]]?' n':''}" style="${z[j]}" aria-label="${A[i][1]} gegen ${r[2]}: ${L[v]}">${syn(r,i)?'S':sg(v)}</i>`}).join('')+'</div>').join('')+'</div></div>';const f=$('grid').querySelector('i');if(f)f.tabIndex=0}
 // Kombination
-function combo(){$('add').innerHTML='<option value="">Substanz hinzufügen</option>'+ord.map(k=>`<optgroup label="${C[k][0]}">${A.filter(a=>a[2]===k&&!st.combo.includes(a[0])).map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</optgroup>`).join('');
- $('picked').innerHTML=st.combo.map(k=>`<button class="chip" data-c="${k}" aria-label="${A[ai(k)][1]} entfernen">${A[ai(k)][1]} ×</button>`).join('');
- const f=K.find(x=>x.id===st.fil);$('fil').hidden=!K.length;$('fil').innerHTML='<option value="">Alle Erreger</option>'+K.map(x=>`<option value="${x.id}"${x===f?' selected':''}>Nur: ${x.n}</option>`).join('');
- if(!st.combo.length){$('cov').innerHTML='<p class="small">Wähle mindestens eine Substanz.</p>';return}
- const b=cover(st.combo,f?f.err.map(e=>R[ri(e)]):R.filter(r=>r[0]!=='m')),by=(r,t)=>st.combo.map(ai).filter(i=>t(val(r,i))&&!syn(r,i)).map(i=>A[i][1]).join(', ');
- const bl=(t,x,g)=>x.length?`<div><div class="gh">${t} (${x.length})</div>${list(x.map(r=>`<button class="row" data-go="e-${r[1]}"><b>${r[2]}</b>${g?`<span class="s">${by(r,g)}</span>`:st.combo.some(k=>syn(r,ai(k)))?'<span class="s">nur synergistisch mit zellwandaktivem Partner</span>':''}</button>`).join(''))}</div>`:'';
- $('cov').innerHTML=meter(b)+`<div class="two">${bl('Lücke',b[2])}${bl('Nur eingeschränkt',b[1],v=>v==='/')}${bl('Gut abgedeckt',b[0],good)}</div>${st.combo.some(k=>A[ai(k)][9])?'<p class="small" style="margin-top:12px">Enthält Ergänzungen; nicht gesicherte Felder zählen als Lücke.</p>':''}`}
+let sicht=2;
+function combo(){$('add').innerHTML='<option value="">+ Antibiotikum hinzufügen</option>'+ord.map(k=>`<optgroup label="${C[k][0]}">${A.filter(a=>a[2]===k&&!st.combo.includes(a[0])).map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</optgroup>`).join('');
+ $('picked').innerHTML=st.combo.map(k=>`<button class="chip" data-c="${k}" aria-label="${A[ai(k)][1]} entfernen">${A[ai(k)][1]} ×</button>`).join('')+(st.combo.length>1?'<button class="chip" id="weg" style="background:none">Alle entfernen</button>':'');$('picked').hidden=!st.combo.length;
+ const f=K.find(x=>x.id===st.fil),alle=R.filter(r=>r[0]!=='m');$('wog').hidden=!K.length||!st.combo.length;$('fil').innerHTML=`<option value="">Alle ${alle.length} Erreger im Mosaik</option><optgroup label="Typische Erreger bei">`+K.map(x=>`<option value="${x.id}"${x===f?' selected':''}>${x.n}</option>`).join('')+'</optgroup>';
+ const bs=K.filter(x=>x.reg[0]&&x.reg[0].s.length>1).slice(0,3);$('bsp').innerHTML=!st.combo.length&&bs.length?'<h2 class="step">Oder mit einem Beispiel starten</h2><div class="list">'+bs.map(x=>`<button class="row" data-reg="0" data-k="${x.id}"><b>${x.reg[0].s.map(k=>A[ai(k)][1]).join(' + ')}</b><span class="s">${x.n}</span></button>`).join('')+'</div>':'';
+ if(!st.combo.length){$('cov').innerHTML='';return}
+ const rs=f?f.err.map(e=>R[ri(e)]):alle,b=cover(st.combo,rs);if(!b[sicht].length)sicht=b[2].length?2:b[1].length?1:0;
+ const by=(r,t)=>st.combo.map(ai).filter(i=>t(val(r,i))&&!syn(r,i)).map(i=>A[i][1]).join(', '),sub=r=>sicht===0?by(r,good):sicht===1?[[by(r,v=>v==='/'),'fraglich oder variabel'],[by(r,v=>v==='?'),'nicht gesichert']].filter(x=>x[0]).map(x=>x[0]+': '+x[1]).join('; '):st.combo.some(k=>syn(r,ai(k)))?'nur synergistisch mit zellwandaktivem Partner':'';
+ const tx=['wirkt gut','unsicher','wirkt nicht'],hd=['Mindestens eins deiner Mittel wirkt gut','Wirkung fraglich, variabel oder nicht gesichert','Keins deiner Mittel wirkt'];
+ $('cov').innerHTML=`<p class="sum">${st.combo.length>1?'Deine Kombination':A[ai(st.combo[0])][1]} wirkt gut gegen ${b[0].length} von ${rs.length} Erregern.</p><div class="tiles">${b.map((x,j)=>`<button class="${'abc'[j]}" data-s="${j}" aria-pressed="${j===sicht}"${x.length?'':' disabled'}><b>${x.length}</b>${tx[j]}</button>`).join('')}</div><div class="gh">${hd[sicht]}</div>${list(b[sicht].map(r=>{const s=sub(r);return `<button class="row" data-go="e-${r[1]}"><b>${r[2]}</b>${s?`<span class="s">${s}</span>`:''}</button>`}).join(''))}`}
+$('cov').onclick=e=>{const d=e.target.closest('[data-s]');if(d){sicht=+d.dataset.s;combo();$('cov').querySelector(`[data-s="${sicht}"]`).focus({preventScroll:true})}};
+$('picked').onclick=e=>{if(e.target.id==='weg'){st.combo=[];save();combo();grid()}};
 const toggle=k=>{st.combo=st.combo.includes(k)?st.combo.filter(x=>x!==k):[...st.combo,k];save();combo();grid()};
 function pap(){const p=P.find(x=>x[0]===st.pap)||P[0],t=$('t0').value;if(!p[3]){$('due').innerHTML='Keine Wiederholung nötig';return}
  if(!t){$('due').innerHTML=`${A[ai(p[0])][1]}: Intervall ${p[2]}`;return}
@@ -179,14 +199,14 @@ const score=()=>$('score').textContent=st.all?`${st.ok} von ${st.all} richtig`:'
 document.addEventListener('click',e=>{const d=e.target.closest('[data-go],[data-back],[data-close],[data-c],[data-reg]');if(!d)return;const s=d.dataset;
  if('back'in s)back();else if('close'in s)close();else if(s.c){toggle(s.c);if($('pane').contains(d))d.textContent=st.combo.includes(s.c)?'Aus Kombi entfernen':'Zur Kombi hinzufügen'}
  else if(s.reg){const x=K.find(k=>k.id===s.k);st.combo=[...x.reg[+s.reg].s];st.fil=x.id;save();combo();grid();depth++;location.hash='kombi';scrollTo(0,0)}
- else{if(d.tagName==='TD'){document.querySelectorAll('td.on').forEach(x=>x.classList.remove('on'));d.classList.add('on')}go(s.go)}});
+ else{if(d.tagName==='I'){document.querySelectorAll('#grid .on').forEach(x=>x.classList.remove('on'));d.classList.add('on')}go(s.go)}});
 addEventListener('hashchange',route);
 $('nav').onclick=e=>{const t=e.target.closest('[data-t]');if(!t)return;depth=0;if(t.dataset.t===tb&&$('pane').hidden)scrollTo({top:0,behavior:'smooth'});else{const n=t.dataset.t!==tb;location.hash=t.dataset.t;if(n)scrollTo(0,0)}};
-$('q').oninput=find;$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+$('q').oninput=find;$('mq').oninput=()=>{grid();$('scr').scrollTo(0,0)};$('mq').onkeydown=e=>{if(e.key==='Enter')$('mq').blur()};$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
 $('seg').onclick=e=>{const v=e.target.dataset.v;if(v){st.seg=v;save();find()}};$('kseg').onclick=e=>{const v=e.target.dataset.v;if(v){st.ks=v;save();klinik()}};
 $('ext').onclick=()=>{st.ext=!st.ext;save();ctl();find();grid()};
-$('cls').onclick=e=>{const d=e.target.dataset,x=$('cls').scrollLeft;if('xl'in d)st.xl=!st.xl;else if(d.k)st.cls=st.cls.includes(d.k)?st.cls.filter(x=>x!==d.k):[...st.cls,d.k];else return;save();grid();$('cls').scrollLeft=x};
-$('grid').onkeydown=e=>{const d=e.target;if(d.tagName!=='TD')return;if(e.key==='Enter'){d.click();return}const m={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(!m)return;e.preventDefault();const r=m[0]>0?d.parentNode.nextElementSibling:m[0]<0?d.parentNode.previousElementSibling:d.parentNode,n=r&&r.cells[d.cellIndex+m[1]];if(n&&n.tagName==='TD'){d.tabIndex=-1;n.tabIndex=0;n.focus()}};
+$('cls').onclick=e=>{const d=e.target.dataset,x=$('cls').scrollLeft;if('mini'in d)st.mini=!st.mini;else if(d.k)st.cls=st.cls.includes(d.k)?st.cls.filter(x=>x!==d.k):[...st.cls,d.k];else return;save();grid();$('cls').scrollLeft=x};
+$('grid').onkeydown=e=>{const d=e.target;if(d.tagName!=='I')return;if(e.key==='Enter'){d.click();return}const m={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(!m)return;e.preventDefault();const p=d.parentNode,r=m[0]>0?p.nextElementSibling:m[0]<0?p.previousElementSibling:p,n=r&&r.children[[...p.children].indexOf(d)+m[1]];if(n){d.tabIndex=-1;n.tabIndex=0;n.focus()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pane').hidden)close()});
 $('add').onchange=e=>{if(e.target.value)toggle(e.target.value)};$('fil').onchange=e=>{st.fil=e.target.value;save();combo()};
 $('pap').onchange=e=>{st.pap=e.target.value;save();pap()};$('t0').oninput=pap;
@@ -204,6 +224,7 @@ function parse(t){const o=JSON.parse(t.replace(/^\uFEFF/,'').trim()),str=(a,n)=>
  const q=x=>str(x,2)&&/^https:\/\//.test(x[1]),e=o.erreger.map(r=>r[1]);
  if(o.klinik&&!(Array.isArray(o.klinik)&&o.klinik.every(x=>str([x.id,x.g,x.n,x.wann,x.k],5)&&/^[a-z0-9]+$/.test(x.id)&&Array.isArray(x.err)&&x.err.every(z=>e.includes(z))&&Array.isArray(x.reg)&&x.reg.every(r=>Array.isArray(r.s)&&r.s.every(z=>k.includes(z))&&typeof r.d==='string')&&Array.isArray(x.q)&&x.q.every(q))))throw Error('Die Datei ist unvollständig oder beschädigt.');
  if(o.belege&&(!o.belegTexte||!Object.values(o.belege).every(c=>typeof c==='string'&&[...c].every(z=>o.belegTexte[z]))||!Object.values(o.belegTexte).every(x=>str(x,2)&&(!x[1]||q(x))))||o.praxis&&!Object.values(o.praxis).every(x=>Array.isArray(x)&&x.every(q)))throw Error('Die Datei ist unvollständig oder beschädigt.');
+ if(o.info&&!Object.values(o.info).every(x=>x&&str([x.h,x.b],2)&&Array.isArray(x.q)&&x.q.every(q)))throw Error('Die Datei ist unvollständig oder beschädigt.');
  return o}
 function use(o){D=esc(o);A=D.substanzen;R=D.erreger;N=D.hinweise;F=D.fussnoten;P=D.pap;K=D.klinik||[];SY=D.namen||{};
  st.combo=(Array.isArray(st.combo)?st.combo:D.start||[]).filter(k=>ai(k)>=0);if(!Array.isArray(st.cls))st.cls=[];if(!P.some(p=>p[0]===st.pap))st.pap=P[0][0];
@@ -213,9 +234,9 @@ function use(o){D=esc(o);A=D.substanzen;R=D.erreger;N=D.hinweise;F=D.fussnoten;P
  const n=[0,0,0,0];R.forEach(r=>A.forEach((a,i)=>{if(neu(r,a)){const c=(D.belege||{})[r[1]+'|'+a[0]]||'';n[c.replace('P','')?0:c?1:val(r,i)==='?'?2:3]++}}));
  $('bil').innerHTML=D.belege?`Von ${n[0]+n[1]+n[2]+n[3]} ergänzten Feldern sind ${n[0]} direkt belegt und ${n[1]} aus dem Original abgeleitet. ${n[3]} sind unbelegt und so gekennzeichnet, ${n[2]} stehen offen als „?“.`:'Ergänzte Substanzen und Resistenztypen sind eigene Zuordnung.';
  $('src').innerHTML=`<h3>Grundlage</h3><p>${D.grundlage||''} Lern- und Orientierungshilfe: Antibiogramm, lokale Resistenzlage und Hausstandard gehen vor.</p><h3 style="margin-top:16px">Quellen</h3><ul style="padding-left:20px">${D.quellen.map(x=>`<li>${src(x)}</li>`).join('')}</ul><h3>Grenzen</h3><ul style="padding-left:20px">${D.grenzen.map(x=>`<li>${x}</li>`).join('')}</ul><p class="small">Stand der Recherche: ${D.recherche||''}</p>`;
- $('stand').textContent='Inhalte vom '+new Date(o.stand).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr';$('alt').hidden=!!K.length;
+ $('stand').textContent='Inhalte vom '+new Date(o.stand).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr';$('alt').hidden=!!D.info;
  imp(false);ctl();find();grid();combo();pap();ask()}
-function imp(on){$('imp').hidden=!on;$('nav').hidden=on;$('back').hidden=!D;$('impmsg').textContent='';if(on){$('alt').hidden=true;$('foot').hidden=true;$('q').hidden=true;$('pane').hidden=true;document.body.classList.remove('open');$('ti').textContent='Antibiotikamosaik';TB.forEach(t=>$('s-'+t[0]).hidden=true);scrollTo(0,0)}else if(D){$('alt').hidden=!!K.length;route()}}
+function imp(on){$('imp').hidden=!on;$('nav').hidden=on;$('back').hidden=!D;$('impmsg').textContent='';if(on){$('alt').hidden=true;$('foot').hidden=true;$('q').hidden=$('mq').hidden=true;document.body.classList.remove('mz');$('pane').hidden=true;document.body.classList.remove('open');$('ti').textContent='Antibiotikamosaik';TB.forEach(t=>$('s-'+t[0]).hidden=true);scrollTo(0,0)}else if(D){$('alt').hidden=!!D.info;route()}}
 function load(t){let o;try{o=parse(t)}catch(e){$('impmsg').textContent=e instanceof SyntaxError?'Die Datei ist nicht lesbar. Bitte mosaik-inhalte.txt vollständig laden.':e.message;return}
  let ok=true;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){ok=false}use(o);$('txt').value='';if(!ok)$('stand').textContent+=' (konnte nicht gespeichert werden, gilt nur bis zum Schließen)'}
 $('pick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};
