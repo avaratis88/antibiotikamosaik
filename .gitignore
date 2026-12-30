@@ -1,0 +1,5 @@
+# Inhalte gehören nicht ins öffentliche Repo
+*.txt
+mosaik.json
+*.pdf
+*.zip

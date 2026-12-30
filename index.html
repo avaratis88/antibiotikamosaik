@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antibiotikamosaik interaktiv</title>
+<meta name="claude:search" content="Interaktives Antibiotikamosaik auf Deutsch: farbige Matrix aus Erregern und Antibiotika mit Wirksamkeit, Mitteln der Wahl und Lücken. Man sucht, filtert, klickt Felder für Details an, kombiniert Substanzen und prüft die Abdeckung, berechnet die Repetitionsdosis der perioperativen Prophylaxe und übt im Quiz. Auch: Antibiogramm-Tabelle, Wirkspektrum, antibiotic spectrum chart.">
+<meta name="theme-color" content="#1f6664">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mosaik">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191b);--ink:light-dark(#14282a,#e6efef);--mut:light-dark(#50666a,#a0b4b7);--none:light-dark(#edf2f5,#1c282b);--line:light-dark(#c9d5d8,#35464a);--head:#1f6664;--panel:light-dark(#fff,#18262a);--red:light-dark(#b3262f,#ff8d91)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;padding:22px max(16px,calc(50vw - 660px)) 0}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.05;margin:0 0 6px;font-weight:900}
+header p{margin:0 0 16px;max-width:70ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;color:#fff;border:0;border-radius:6px 6px 0 0;padding:0 16px;min-height:44px;font:700 16px -apple-system,system-ui,"Segoe UI",sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:18px max(16px,calc(50vw - 660px)) 60px}
+body.open main{padding-bottom:52vh}
+[hidden]{display:none!important}textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--mut);border-radius:6px;padding:10px}#foot{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}h2{font-size:24px;line-height:1.15;margin:0 0 8px}h3{font-size:17px;margin:18px 0 4px}
+button,input,select{font:inherit;color:inherit}
+input,select{background:var(--bg);border:1px solid var(--mut);border-radius:6px;min-height:44px;padding:0 12px}
+:focus-visible{outline:3px solid #e8453c;outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.bar input[type=search]{flex:1 1 230px;max-width:360px}
+.chip{border:1px solid var(--mut);background:none;border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{background:var(--head);color:#fff;border:0;border-radius:6px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer}
+.scroll{overflow-x:auto}
+#grid{border-collapse:separate;border-spacing:1px;font-size:14px}
+#grid td{width:22px;min-width:22px;height:25px;padding:0;text-align:center;line-height:1;cursor:pointer;background:var(--none);color:#14282a;position:relative;font-size:15px}
+#grid .g{background:var(--c)}
+#grid .l{background:repeating-linear-gradient(45deg,#0008 0 1.5px,#0000 1.5px 6px),var(--c)}
+#grid .q{color:var(--mut);font-size:13px}
+#grid .n::after{content:"";position:absolute;right:0;top:0;border:4px solid;border-color:#d3202c #d3202c #0000 #0000}
+#grid td i{font-style:normal;font-weight:900;background:#fff;border-radius:9px;padding:1px 5px;font-size:13px}
+#grid td:hover,#grid td.on{outline:3px solid var(--ink);z-index:1}
+#grid .cl th{color:#fff;font-size:13px;height:34px;padding:0 3px;line-height:1.1}
+#grid .ab th{height:196px;font-weight:400;vertical-align:bottom;padding:0;background:var(--c)}
+#grid .ab button{writing-mode:vertical-rl;transform:rotate(180deg);width:22px;height:196px;font-weight:400;border:0;background:none;color:#0f2224;text-align:left;padding:6px 0;cursor:pointer;font-size:14px;line-height:22px;white-space:nowrap}
+#grid .ab button.sel{background:#14282a;color:#fff}
+#grid .new button{font-style:italic}
+#grid th.name{position:sticky;left:0;z-index:2;background:var(--bg);text-align:left;font-weight:400;padding:0}
+#grid th.name button{display:block;width:206px;min-height:25px;border:0;border-left:8px solid var(--r);background:var(--rb);color:var(--ink);text-align:left;padding:1px 6px;cursor:pointer;font-size:14px;line-height:1.2}
+#grid .grp th{text-align:left;padding:7px 0 2px;font-weight:900;font-size:14px;position:sticky;left:0}
+#grid tr.gap th.name button{color:var(--red);font-weight:700}
+#grid .cover{opacity:.28}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:12px 0;padding:0;list-style:none}
+.key b{display:inline-block;width:22px;height:18px;vertical-align:-4px;margin-right:5px;background:#74a7a3;text-align:center;line-height:18px;color:#14282a;position:relative}
+.small{font-size:14px;color:var(--mut);max-width:90ch}
+aside{position:fixed;inset:auto 0 0;background:var(--panel);border-top:4px solid var(--head);box-shadow:0 -6px 24px #0004;max-height:50vh;overflow:auto;padding:14px max(16px,calc(50vw - 660px)) 20px;z-index:9}
+aside[hidden]{display:none}aside .x{float:right}
+aside h2{margin-right:110px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:4px 32px}
+.cols p{margin:4px 0}.cols>div{padding-top:6px}
+.warn{border:1px solid var(--red);border-radius:6px;padding:8px 12px;margin:8px 0;max-width:90ch}
+a{color:light-dark(#1f6664,#7fd0cc)}
+.data{border-collapse:collapse;width:100%}.data td,.data th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.meter{display:flex;height:34px;margin:12px 0;color:#14282a;font-weight:700;line-height:34px;text-align:center;overflow:hidden}
+.meter span:nth-child(1){background:#74a7a3}.meter span:nth-child(2){background:repeating-linear-gradient(45deg,#0004 0 1.5px,#0000 1.5px 6px),#b9d3d0}.meter span:nth-child(3){background:#f79a9a}
+.big{font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:900;margin:10px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px}.ans button{flex:1 1 180px;min-height:56px}.ans .right{background:#74a7a3;color:#14282a}.ans .wrong{background:#f79a9a;color:#14282a}
+@media(max-width:600px){#grid th.name button{width:142px;font-size:13px;border-left-width:5px}#grid .cl .name,#grid .ab .name{width:142px}.data{font-size:14px}.data thead{display:none}.data tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.data td{border:0;padding:1px 0}.data td::before{content:attr(data-l) ": ";font-weight:700}}
+</style></head><body>
+<header><h1>Antibiotikamosaik</h1><p>Welche Substanz trifft welchen Erreger? Tippe auf ein Feld, eine Substanz oder einen Erreger.</p>
+<nav role="tablist" id="nav"></nav></header>
+<main>
+<section id="s-mosaik">
+<div class="bar"><input type="search" id="q" placeholder="Erreger oder Substanz suchen" aria-label="Erreger oder Substanz suchen"><button class="chip" id="ext" aria-pressed="true">Ergänzungen</button><button class="chip" id="hin" aria-pressed="false">Nur Felder mit Hinweis</button><button class="chip" id="rst">Zurücksetzen</button></div>
+<div class="bar" id="cls" aria-label="Substanzklassen filtern"></div>
+<div class="scroll"><table id="grid"></table></div>
+<ul class="key"><li><b></b>gute Wirksamkeit</li><li><b style="background:repeating-linear-gradient(45deg,#0008 0 1.5px,#0000 1.5px 6px),#74a7a3"></b>fragliche Effektivität oder variable Resistenz</li><li><b style="background:var(--none)"></b>nicht wirksam oder nicht empfohlen</li><li><b>★</b>Mittel der Wahl</li><li><b>S</b>nur synergistisch mit zellwandaktivem Partner</li><li><b style="background:var(--none);color:var(--mut)">?</b>keine gesicherte Zuordnung</li><li><b style="background:linear-gradient(225deg,#d3202c 6px,#74a7a3 6px)"></b>Hinweis zu neuerer Evidenz</li></ul>
+<p class="small">Die Felder der Originaltabelle sind unverändert übernommen. Kursive Substanzen und die Gruppe „Resistenztyp“ sind Ergänzungen mit eigener Zuordnung und nicht fachlich gegengelesen. Lern- und Orientierungshilfe: Antibiogramm, lokale Resistenzlage und Hausstandard gehen vor.</p>
+</section>
+<section id="s-kombination" hidden><h2>Was deckt die Kombination ab, was bleibt offen?</h2>
+<div class="bar"><select id="add" aria-label="Substanz hinzufügen"></select><span id="picked" class="bar" style="margin:0"></span></div><div id="cov"></div>
+<p class="small">Addiert werden nur die Einzelspektren. Synergie, Antagonismus, Gewebegängigkeit und Dosis sind nicht berücksichtigt.</p></section>
+<section id="s-prophylaxe" hidden><h2>Repetitionsdosis berechnen</h2>
+<p id="pt0"></p>
+<div class="bar"><select id="pap" aria-label="Substanz"></select><input type="time" id="t0" aria-label="Uhrzeit der ersten Gabe"><button class="go" id="now">Jetzt gegeben</button></div><p class="big" id="due" aria-live="polite"></p>
+<table class="data" id="papt"></table>
+<p class="small" id="pt1"></p><h3 id="pt2"></h3><p style="max-width:75ch" id="pt3"></p></section>
+<section id="s-quiz" hidden><h2>Quiz</h2><p id="score"></p><p class="big" id="ques"></p><div class="ans" id="ans"></div><div id="fb" aria-live="polite"></div></section>
+<section id="s-quellen" hidden><h2>Quellen und Grenzen</h2><div id="src"></div></section>
+<section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>mosaik-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert.</p>
+<div class="bar"><button class="go" id="pick">Datei auswählen</button><button class="chip" id="clip">Aus Zwischenablage einfügen</button><input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden></div>
+<p><textarea id="txt" rows="4" aria-label="Inhalte als Text" placeholder="Oder den Text hier einfügen"></textarea></p><div class="bar"><button class="chip" id="take">Übernehmen</button><button class="chip" id="back" hidden>Abbrechen</button></div><p id="impmsg" role="status"></p></section>
+<div id="foot" hidden><button class="chip" id="open">.txt einfügen</button> <span class="small" id="stand"></span></div>
+</main>
+<aside id="pane" hidden aria-live="polite"></aside>
+<script>
+{
+const $=i=>document.getElementById(i);
+const C={pen:['Penicilline','#1f6664','#adcbc8'],cef:['Cephalosporine','#1f6664','#74a7a3'],car:['Carbapeneme','#1f6664','#99bfbb'],mon:['Monobactam','#1f6664','#c0d8c6'],chi:['Chinolone','#2f8c99','#ace3e7'],mak:['Makrolide','#3f69ba','#9aabdd'],gly:['Glykopeptide','#378a5c','#afe1c2'],son:['Sonstige','#378a5c','#9bcaab']};
+// Kürzel, Name, Klasse, PK/PD, Wirkung, EUCAST-Standard, EUCAST-Hochdosis, Merkmale (g Schwangerschaft, n Niere, k Kombination, r Reserve), Hinweis, neu
+const G={p:['Grampositiv','#3dbdbb','light-dark(#d3f1f3,#173b3d)'],n:['Gramnegativ','#d44049','light-dark(#fbd6d6,#43252a)'],a:['Anaerobier','#5a3f9e','light-dark(#e2dbf3,#2d2745)'],t:['Atypische','#3a4853','light-dark(#dfdfe4,#2b3238)'],m:['Resistenztyp (neu)','#c77a12','light-dark(#fbe6c8,#40301a)']};
+const FL={g:'Mittel der Wahl in Schwangerschaft und Stillzeit',n:'nephrotoxisch bzw. Dosisanpassung nach GFR',k:'nur als Kombinationspartner',r:'Reserve für multiresistente Erreger'};
+const L={'#':'gute Wirksamkeit','*':'Mittel der Wahl','(':'Mittel der Wahl (im Original eingeklammert)','/':'fragliche Effektivität oder variable Resistenz','.':'nicht wirksam oder nicht empfohlen','?':'keine gesicherte Zuordnung'};
+let D,A=[],R=[],N={},F={},P=[];
+const good=v=>'#*('.includes(v),ai=k=>A.findIndex(a=>a[0]===k),val=(r,i)=>r[3][i];
+let st={ext:true,hin:false,cls:[],combo:null,q:'',pap:'',ok:0,all:0};
+try{Object.assign(st,JSON.parse(localStorage['mosaik-stand']||'{}'))}catch(e){}
+const save=()=>{try{localStorage['mosaik-stand']=JSON.stringify(st)}catch(e){}};
+const low=s=>s.toLowerCase(),neu=a=>!!a[9],OE=()=>R.filter(r=>r[0]!=='m'),mk=(r,i)=>D.marken[r[1]+'|'+A[i][0]]||'',syn=(r,k)=>D.marken[r[1]+'|'+k]==='S';
+function grid(){
+ const q=low(st.q.trim());let rows=R.filter(r=>st.ext||r[0]!=='m'),cols=A.map((a,i)=>i).filter(i=>(st.ext||!A[i][9])&&(!st.cls.length||st.cls.includes(A[i][2])));
+ const ord=Object.keys(C);cols.sort((x,y)=>ord.indexOf(A[x][2])-ord.indexOf(A[y][2])||x-y);
+ if(q){const rq=rows.filter(r=>low(r[2]+' '+(r[4]||'')).includes(q)),cq=cols.filter(i=>low(A[i][1]+' '+C[A[i][2]][0]).includes(q));if(rq.length)rows=rq;if(cq.length)cols=cq;if(!rq.length&&!cq.length)rows=[]}
+ if(st.hin){const h=(r,i)=>N[r[1]+'|'+A[i][0]];rows=rows.filter(r=>cols.some(i=>h(r,i)));cols=cols.filter(i=>rows.some(r=>h(r,i)))}
+ if(!rows.length||!cols.length){$('grid').innerHTML='<tr><td style="width:auto;cursor:default;background:none;color:inherit;padding:20px">Kein Treffer. Suche oder Filter ändern.</td></tr>';return}
+ let h='<thead><tr class="cl"><th class="name"></th>';
+ for(const k of ord){const n=cols.filter(i=>A[i][2]===k).length;if(n)h+=`<th colspan="${n}" style="background:${C[k][1]}" title="${C[k][0]}">${n<2?'':C[k][0].length*7<=n*23?C[k][0]:C[k][0].slice(0,n*2)+'.'}</th>`}
+ h+='</tr><tr class="ab"><th class="name"></th>'+cols.map(i=>`<th class="${A[i][9]?'new':''}" style="--c:${C[A[i][2]][2]}"><button data-a="${i}" class="${st.combo.includes(A[i][0])?'sel':''}">${A[i][1]}</button></th>`).join('')+'</tr></thead><tbody>';
+ let g='';rows.forEach(r=>{const ri=R.indexOf(r);if(g!==r[0]){g=r[0];h+=`<tr class="grp"><th>${G[g][0]}</th></tr>`}
+ h+=`<tr><th class="name" style="--r:${G[g][1]};--rb:${G[g][2]}"><button data-r="${ri}">${r[2]}</button></th>`+cols.map(i=>{const v=val(r,i),k=r[1]+'|'+A[i][0];let m=v==='*'?'★':v==='('?'(★)':v==='?'?'?':'';const e=mk(r,i);if(e)m=v==='*'?'★<sup style="font-size:9px">'+e+'</sup>':'<i>'+e+'</i>';
+ return `<td data-r="${ri}" data-a="${i}" class="${good(v)?'g':v==='/'?'l':v==='?'?'q':''}${N[k]?' n':''}" style="--c:${C[A[i][2]][2]}" aria-label="${A[i][1]} gegen ${r[2]}: ${L[v]}"${m==='(★)'?' data-s':''}>${m}</td>`}).join('')+'</tr>'});
+ $('grid').innerHTML=h+'</tbody>';const f=$('grid').querySelector('td');if(f)f.tabIndex=0}
+const names=(r,f,all)=>A.map((a,i)=>[a,val(r,i)]).filter(x=>f(x[1])&&(st.ext||!x[0][9])).map(x=>x[0][1]).join(', ')||'keine';
+const org=(i,f)=>R.filter(r=>(st.ext||r[0]!=='m')&&f(val(r,i))).map(r=>r[2]).join(', ')||'keine';
+function pane(h){$('pane').innerHTML='<button class="chip x" id="cl">Schließen</button>'+h;$('pane').hidden=false;$('pane').scrollTop=0;document.body.classList.add('open')}
+const shut=()=>{$('pane').hidden=true;document.body.classList.remove('open');document.querySelectorAll('td.on').forEach(e=>e.classList.remove('on'))};
+const drug=i=>{const a=A[i],f=[...a[7]].map(x=>FL[x]);return `<p><b>PK/PD:</b> ${a[3]}, ${a[4]}</p><p><b>EUCAST-Standarddosis:</b> ${a[5]}</p><p><b>EUCAST-Hochdosis:</b> ${a[6]}</p>${f.length?`<p><b>Merkmale im Original:</b> ${f.join('; ')}</p>`:''}<p><b>Für Anästhesie und Intensiv:</b> ${a[8]}</p>`};
+const comb=i=>`<p><button class="go" data-c="${A[i][0]}">${st.combo.includes(A[i][0])?'Aus Kombination entfernen':'Zur Kombination hinzufügen'}</button></p>`;
+const showA=i=>pane(`<h2>${A[i][1]}</h2><div class="cols"><div>${drug(i)}${comb(i)}</div><div><p><b>Mittel der Wahl:</b> ${org(i,v=>'*('.includes(v))}</p><p><b>Gut wirksam:</b> ${org(i,v=>v==='#')}</p><p><b>Eingeschränkt:</b> ${org(i,v=>v==='/')}</p></div></div><p class="small">Dosen: EUCAST-Breakpoint-Tabellen. Sie sind Grundlage der Grenzwerte bei normaler Nierenfunktion, keine Therapieempfehlung. Der Praxishinweis ist pharmakologisches Basiswissen ohne Einzelbeleg.</p>`);
+const showR=i=>{const r=R[i],h=Object.keys(N).filter(k=>k.startsWith(r[1]+'|')&&(st.ext||!A[ai(k.split('|')[1])][9]));pane(`<h2>${r[2]}</h2>${r[4]?`<p>${r[4]}</p>`:''}<div class="cols"><div><p><b>Mittel der Wahl:</b> ${names(r,v=>'*('.includes(v))}</p><p><b>Gut wirksam:</b> ${names(r,v=>v==='#')}</p></div><div><p><b>Eingeschränkt:</b> ${names(r,v=>v==='/')}</p></div></div>${F[r[1]]?`<p>${F[r[1]]}</p>`:''}${h.map(k=>`<p class="warn"><b>${A[ai(k.split('|')[1])][1]}:</b> ${N[k]}</p>`).join('')}`)};
+function showC(ri,i){const r=R[ri],k=r[1]+'|'+A[i][0],v=val(r,i),nw=r[0]==='m'||A[i][9];let s='';if(mk(r,i)==='S')s='<p>S: nur synergistisch in Kombination mit zellwandaktiven Antibiotika.</p>';
+ pane(`<h2>${A[i][1]} gegen ${r[2]}</h2><p><b>${L[v]}</b> (${nw?'Ergänzung, eigene Zuordnung':'Originaltabelle'})</p>${s}${N[k]?`<p class="warn">${N[k]}</p>`:''}${F[r[1]]&&(!/^[b-z]:/.test(F[r[1]])||mk(r,i)===F[r[1]][0])?`<p>${F[r[1]]}</p>`:''}<div class="cols"><div>${drug(i)}</div><div><p><b>Mittel der Wahl bei diesem Erreger:</b> ${names(r,x=>'*('.includes(x))}</p>${comb(i)}</div></div>`)}
+function combo(){
+ $('add').innerHTML='<option value="">Substanz hinzufügen</option>'+Object.keys(C).map(k=>`<optgroup label="${C[k][0]}">${A.filter(a=>a[2]===k&&!st.combo.includes(a[0])).map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</optgroup>`).join('');
+ $('picked').innerHTML=st.combo.map(k=>`<button class="chip" data-c="${k}" aria-label="${A[ai(k)][1]} entfernen">${A[ai(k)][1]} ×</button>`).join('');
+ if(!st.combo.length){$('cov').innerHTML='<p>Wähle mindestens eine Substanz.</p>';return}
+ const b=[[],[],[]];R.filter(r=>r[0]!=='m').forEach(r=>{const v=st.combo.map(k=>val(r,ai(k)));
+ const e=v.map((x,j)=>syn(r,st.combo[j])?'.':x);b[e.some(good)?0:e.includes('/')?1:2].push(r)});
+ const by=r=>st.combo.filter(k=>good(val(r,ai(k)))&&!syn(r,k)).map(k=>A[ai(k)][1]).join(', ');
+ $('cov').innerHTML=`<div class="meter">${b.map(x=>x.length?`<span style="width:${x.length/OE().length*100}%">${x.length}</span>`:'<span></span>').join('')}</div><div class="cols"><div><h3>Gut abgedeckt (${b[0].length} von ${OE().length})</h3>${b[0].map(r=>`<p>${r[2]} <span class="small">${by(r)}</span></p>`).join('')||'keine'}</div><div><h3>Nur eingeschränkt (${b[1].length})</h3>${b[1].map(r=>`<p>${r[2]}</p>`).join('')||'keine'}</div><div><h3>Lücke (${b[2].length})</h3>${b[2].map(r=>`<p>${r[2]}</p>`).join('')||'keine'}</div></div>${st.combo.some(k=>neu(A[ai(k)]))?'<p class="small">Enthält Ergänzungen; nicht gesicherte Felder zählen als Lücke.</p>':''}`}
+function pap(){const p=P.find(x=>x[0]===st.pap)||P[0],t=$('t0').value;if(!p[3]){$('due').innerHTML='Keine Wiederholung nötig';return}
+ if(!t){$('due').innerHTML=`${A[ai(p[0])][1]}: Intervall ${p[2]}`;return}
+ const [h,m]=t.split(':').map(Number),f=n=>String((h+n)%24).padStart(2,'0')+':'+String(m).padStart(2,'0');$('due').innerHTML='Zweite Dosis '+(p[4]?`zwischen ${f(p[3])} und ${f(p[4])} Uhr`:`um ${f(p[3])} Uhr`)}
+let cur;
+function ask(){const want='#/.*'[Math.floor(Math.random()*4)],pool=[];R.forEach((r,ri)=>{if(r[0]!=='m')for(let i=0;i<A.length;i++){if(neu(A[i]))continue;const v=val(r,i);if((v==='('?'*':v)===want&&mk(r,i)!=='S')pool.push([ri,i])}});
+ cur=pool[Math.floor(Math.random()*pool.length)];$('ques').innerHTML=`${A[cur[1]][1]} gegen ${R[cur[0]][2]}?`;$('fb').innerHTML='';
+ $('ans').innerHTML=[['g','Gut wirksam'],['/','Eingeschränkt'],['.','Nicht wirksam']].map(x=>`<button class="chip" data-v="${x[0]}">${x[1]}</button>`).join('');score()}
+const score=()=>$('score').textContent=st.all?`${st.ok} von ${st.all} richtig`:'Gefragt ist die Einstufung der Originaltabelle.';
+const TB=['Mosaik','Kombination','Prophylaxe','Quiz','Quellen'];
+function tab(){const h=location.hash.slice(1),c=TB.map(low).includes(h)?h:'mosaik';TB.forEach(t=>$('s-'+low(t)).hidden=low(t)!==c);$('nav').innerHTML=TB.map(t=>`<button role="tab" data-t="${low(t)}" aria-selected="${low(t)===c}">${t}</button>`).join('');shut()}
+const toggle=k=>{st.combo=st.combo.includes(k)?st.combo.filter(x=>x!==k):[...st.combo,k];save();combo();grid()};
+const ctl=()=>{$('ext').setAttribute('aria-pressed',st.ext);$('hin').setAttribute('aria-pressed',st.hin);$('q').value=st.q;$('cls').innerHTML=Object.keys(C).filter(k=>st.ext||k!=='mon').map(k=>`<button class="chip" data-k="${k}" aria-pressed="${st.cls.includes(k)}">${C[k][0]}</button>`).join('')};
+const redo=()=>{save();ctl();grid()};
+$('nav').onclick=e=>{const t=e.target.dataset.t;if(t){location.hash=t;tab()}};addEventListener('hashchange',()=>D&&$('imp').hidden&&tab());
+$('q').oninput=e=>{st.q=e.target.value;save();grid()};
+$('ext').onclick=()=>{st.ext=!st.ext;if(!st.ext)st.cls=st.cls.filter(k=>k!=='mon');redo()};$('hin').onclick=()=>{st.hin=!st.hin;redo()};
+$('rst').onclick=()=>{st.q='';st.cls=[];st.hin=false;st.ext=true;shut();redo()};
+$('cls').onclick=e=>{const k=e.target.dataset.k;if(k){st.cls=st.cls.includes(k)?st.cls.filter(x=>x!==k):[...st.cls,k];redo()}};
+$('grid').onclick=e=>{const d=e.target.closest('[data-r],[data-a]');if(!d)return;document.querySelectorAll('td.on').forEach(x=>x.classList.remove('on'));if(d.tagName==='TD'){d.classList.add('on');showC(+d.dataset.r,+d.dataset.a)}else if(d.dataset.r)showR(+d.dataset.r);else showA(+d.dataset.a)};
+$('grid').onkeydown=e=>{const d=e.target;if(d.tagName!=='TD')return;if(e.key==='Enter'){d.click();return}const m={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(!m)return;e.preventDefault();let r=d.parentNode;const c=d.cellIndex+m[1];if(m[0])do r=m[0]>0?r.nextElementSibling:r.previousElementSibling;while(r&&r.className==='grp');const n=r&&r.cells[c];if(n&&n.tagName==='TD'){d.tabIndex=-1;n.tabIndex=0;n.focus()}};
+$('pane').onclick=e=>{if(e.target.id==='cl')shut();const k=e.target.dataset.c;if(k){toggle(k);e.target.textContent=st.combo.includes(k)?'Aus Kombination entfernen':'Zur Kombination hinzufügen'}};
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+$('add').onchange=e=>{if(e.target.value)toggle(e.target.value)};$('picked').onclick=e=>{if(e.target.dataset.c)toggle(e.target.dataset.c)};
+$('pap').onchange=e=>{st.pap=e.target.value;save();pap()};$('t0').oninput=pap;
+$('now').onclick=()=>{const d=new Date();$('t0').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');pap()};
+$('ans').onclick=e=>{const v=e.target.dataset.v;if(v==='next'){ask();return}if(!v||$('fb').innerHTML)return;const [ri,i]=cur,x=val(R[ri],i),r=good(x)?'g':x,k=R[ri][1]+'|'+A[i][0];st.all++;if(v===r)st.ok++;save();score();$('ans').querySelectorAll('button').forEach(b=>{if(b.dataset.v===r)b.classList.add('right');else if(b.dataset.v===v)b.classList.add('wrong')});
+ $('fb').innerHTML=`<p><b>${v===r?'Richtig':'Falsch'}</b>, im Original: ${L[x]}. Mittel der Wahl: ${A.filter((a,j)=>!neu(a)&&'*('.includes(val(R[ri],j))).map(a=>a[1]).join(', ')||'im Original nicht markiert'}.</p>${N[k]?`<p class="warn">${N[k]}</p>`:''}<button class="go" id="nx">Nächste Frage</button>`;$('nx').onclick=ask;$('nx').focus()};
+const KEY='mosaik-inhalte';
+const esc=x=>typeof x==='string'?x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'):Array.isArray(x)?x.map(esc):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,esc(v)])):x;
+// Prüft Aufbau und Vollständigkeit, wirft bei unpassender Datei
+function parse(t){const o=JSON.parse(t.replace(/^\uFEFF/,'').trim()),str=(a,n)=>Array.isArray(a)&&a.slice(0,n).every(x=>typeof x==='string');
+ if(o.app!=='mosaik'||o.format!==1)throw Error('Das ist keine Inhaltsdatei für das Mosaik.');
+ if(!Array.isArray(o.substanzen)||!o.substanzen.length||!o.substanzen.every(a=>str(a,9)&&C[a[2]])||!Array.isArray(o.erreger)||!o.erreger.length||!o.erreger.every(r=>str(r,4)&&G[r[0]]&&r[3].length===o.substanzen.length&&/^[#*(\/.?]+$/.test(r[3])))throw Error('Die Datei ist unvollständig oder beschädigt.');
+ const k=o.substanzen.map(a=>a[0]);if(!Array.isArray(o.pap)||!o.pap.length||!o.pap.every(p=>str(p,3)&&k.includes(p[0])&&typeof p[3]==='number')||!str(o.papText,4)||o.papText.length<4||!Array.isArray(o.quellen)||!o.quellen.every(q=>str(q,2)&&/^https:\/\//.test(q[1]))||!Array.isArray(o.grenzen)||!o.marken||!o.hinweise||!o.fussnoten||isNaN(Date.parse(o.stand)))throw Error('Die Datei ist unvollständig oder beschädigt.');
+ return o}
+function use(o){D=esc(o);A=D.substanzen;R=D.erreger;N=D.hinweise;F=D.fussnoten;P=D.pap;
+ st.combo=(Array.isArray(st.combo)?st.combo:D.start||[]).filter(k=>ai(k)>=0);if(!P.some(p=>p[0]===st.pap))st.pap=P[0][0];
+ $('pap').innerHTML=P.map(p=>`<option value="${p[0]}">${A[ai(p[0])][1]}</option>`).join('');$('pap').value=st.pap;
+ $('papt').innerHTML='<thead><tr><th>Substanz</th><th>Erste Dosis i.v.</th><th>Zweite Dosis</th></tr></thead><tbody>'+P.map(p=>`<tr><td data-l="Substanz">${A[ai(p[0])][1]}</td><td data-l="Erste Dosis">${p[1]}</td><td data-l="Zweite Dosis">${p[2]}</td></tr>`).join('')+'</tbody>';
+ D.papText.forEach((x,i)=>$('pt'+i).innerHTML=x);
+ $('src').innerHTML=`<h3>Grundlage</h3><p>${D.grundlage||''}</p><h3>Verwendete Quellen</h3><ul>${D.quellen.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul><h3>Grenzen</h3><ul style="max-width:80ch">${D.grenzen.map(x=>`<li>${x}</li>`).join('')}</ul><p class="small">Stand der Recherche: ${D.recherche||''}</p>`;
+ $('stand').textContent='Inhalte vom '+new Date(o.stand).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+ imp(false);ctl();grid();combo();pap();ask();tab()}
+function imp(on){$('imp').hidden=!on;$('nav').hidden=on;$('foot').hidden=on;$('back').hidden=!D;$('impmsg').textContent='';if(on){shut();TB.forEach(t=>$('s-'+low(t)).hidden=true);scrollTo(0,0)}else if(D)tab()}
+function load(t){let o;try{o=parse(t)}catch(e){$('impmsg').textContent=e instanceof SyntaxError?'Die Datei ist nicht lesbar. Bitte mosaik-inhalte.txt vollständig laden.':e.message;return}
+ let ok=true;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){ok=false}use(o);$('txt').value='';if(!ok)$('stand').textContent+=' (konnte nicht gespeichert werden, gilt nur bis zum Schließen)'}
+$('pick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};
+$('clip').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(t)load(t);else $('impmsg').textContent='Zwischenablage nicht lesbar. Bitte den Text ins Feld einfügen oder die Datei auswählen.'};
+$('take').onclick=()=>load($('txt').value);$('open').onclick=()=>imp(true);$('back').onclick=()=>imp(false);
+let o0;try{const t=localStorage.getItem(KEY);if(t)o0=parse(t)}catch(e){}
+if(o0)use(o0);else imp(true);
+navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
